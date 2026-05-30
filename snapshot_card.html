@@ -1,0 +1,177 @@
+<!doctype html>
+<html>
+    <head> 
+        <title> card </title>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link
+  href="https://cdn.jsdelivr.net/npm/remixicon@4.9.0/fonts/remixicon.css"
+  rel="stylesheet"
+/>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+html,body{
+    height:100%;
+    width:100%;
+}
+body{
+    background-color:rgb(106, 139, 75);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+
+}
+#card{
+    height:500px;
+    width:400px;
+    background-color:aliceblue;
+    border-radius:5%;
+    border:3px solid rgb(15, 12, 12);
+    position:relative;
+    overflow:hidden;
+}
+#topBorder{
+    height:100px;
+    width:100%;
+    border-bottom:3px solid rgb(110, 85, 85);
+    padding:10px;
+    white-space:nowrap;
+    overflow-x:auto;
+    overflow-y:hidden;
+    user-select:none;
+    background-color:rgb(10, 20, 29);
+    border:2px solid black;
+}
+.story{
+    height:80px;
+    width:80px;
+    border-radius:50%;
+    background-color:blue;
+    display:inline-block;
+    margin-right:5px;
+}
+#topBorder::-webkit-scrollbar{
+    display:none;
+}
+.story img{
+    height:80px;
+    width:80px;
+    border-radius:50%;
+    border:3px solid red;
+    object-fit:cover;
+}
+#fullscrn{
+    display:none;
+    height:100%;
+    width:100%;
+    border-radius:5%;
+    background-position:center;
+    background-size:cover;
+    position:absolute;
+    overflow:hidden;
+
+}
+#pic{
+    
+    height:395px;
+    width:100%;
+    background-color:rgb(241, 95, 95);
+    border-bottom-left-radius:4%;
+     border-bottom-right-radius:4%
+}
+#pic img{
+    height:100%;
+    width:100%;
+    object-fit:cover;
+    object-position:bottom;
+       border-bottom-left-radius:4%;
+     border-bottom-right-radius:4%
+}
+#pic #love{
+    color:rgb(255, 0, 0);
+    position:absolute;
+    top:260px;
+    left:160px;
+    font-size:100px;
+    transform:translate(-50% , -50%) scale(0);
+    transition: transform ease 0.7s;
+
+}
+</style>
+</head>
+<body>
+
+
+<div id="card">
+ <div id="fullscrn"></div>
+ <div id="topBorder">
+ </div>
+ <div id="pic">
+    <img src="https://images.unsplash.com/photo-1503919545889-aef636e10ad4?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTJ8fGJveXxlbnwwfHwwfHx8MA%3D%3D" alt="picture">
+ <i id ="love" class="ri-heart-3-fill"></i>
+</div>
+
+</div>
+
+
+
+ 
+<script> 
+ var arr=[
+    {dp:"https://media.istockphoto.com/id/1311759458/photo/portrait-of-beautiful-indian-girl-standing-in-front-of-durga-idol-wearing-traditional-indian.webp?a=1&b=1&s=612x612&w=0&k=20&c=Js3dszKa1Kx6dKFm-7j_n9dFOu5qdTouM6RATCzYYPU=" , story:"https://images.unsplash.com/photo-1710967356986-f40445106d24?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"},
+    {dp:"https://plus.unsplash.com/premium_photo-1677567996070-68fa4181775a?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTN8fGJvb2tzfGVufDB8fDB8fHww" , story:"https://images.unsplash.com/photo-1541963463532-d68292c34b19?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTZ8fGJvb2tzfGVufDB8fDB8fHww"},
+
+    {dp:"https://images.unsplash.com/photo-1774493417870-5b7a9865f8da?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHx0b3BpYy1mZWVkfDh8NnNNVmpUTFNrZVF8fGVufDB8fHx8fA%3D%3D" , story:"https://media.istockphoto.com/id/1173780510/photo/large-beautiful-macaw-parrot-close-up.webp?a=1&b=1&s=612x612&w=0&k=20&c=doC6t-NbNelZbWoOD15f12r5VNTucMVgO6OXZ45pcA4="},
+
+    {dp:"https://images.unsplash.com/photo-1631194758628-71ec7c35137e?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8N3x8Y3JpY2tldHxlbnwwfHwwfHx8MA%3D%3D" , story:"https://images.unsplash.com/photo-1565787154274-c8d076ad34e7?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Nnx8Y3JpY2tldHxlbnwwfHwwfHx8MA%3D%3D"},
+
+    {dp:"https://images.unsplash.com/photo-1554629947-334ff61d85dc?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8bW91bnRhaW58ZW58MHx8MHx8fDA%3D" , story:"https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"},
+
+    {dp:"https://images.unsplash.com/photo-1729101144716-ee22fb4cde65?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1yZWxhdGVkfDN8fHxlbnwwfHx8fHw%3D" , story:"https://images.unsplash.com/photo-1729101143873-d80050bae219?q=80&w=1374&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"},
+
+    {dp:"https://plus.unsplash.com/premium_photo-1661964253167-abf4772f72cf?w=200&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1pbi1zYW1lLXNlcmllc3wyfHx8ZW58MHx8fHx8" , story:"https://plus.unsplash.com/premium_photo-1661964243697-734d7bd664ff?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8aW5kaWFuJTIwZ2lybCUyMHdpdGglMjBzYXJlZXxlbnwwfHwwfHx8MA%3D%3D"},
+
+    {dp:"https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTJ8fHBjfGVufDB8fDB8fHww" , story:"https://images.unsplash.com/photo-1517180102446-f3ece451e9d8?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1yZWxhdGVkfDE3fHx8ZW58MHx8fHx8"},
+
+]
+
+var clutter ="";
+let stories= document.querySelector("#topBorder");
+let fullscrn =document.querySelector("#fullscrn");
+let love=document.querySelector("#love");
+
+arr.forEach(function(elem,idx){
+   clutter += `<div class="story">
+       <img id ="${idx}" src="${elem.dp}" alt ="story"> 
+    </div>`
+}) ;
+ stories.innerHTML=clutter;
+ stories.addEventListener("click",function(dets){
+ fullscrn.style.display="block";
+fullscrn.style.backgroundImage=`url(${arr[dets.target.id].story})`;
+setTimeout(function (){
+    fullscrn.style.display="none";
+},3000)
+ });
+
+document.querySelector("#pic").addEventListener("dblclick" , function(){
+     love.style.transform="translate(-50% ,-50%) scale(1)";
+    love.style.opacity=0.8;
+    setTimeout(function(){
+     love.style.opacity=0;
+      },1000);
+ setTimeout(function (){
+    love.style.transform="translete(-50% , -50%)scale(0)";
+ },2000);
+});
+
+</script>
+
+</body>
+
+</html>
